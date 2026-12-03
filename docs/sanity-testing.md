@@ -5,7 +5,7 @@ Collections must pass `ansible-test sanity` checks for certification.
 ## Python boilerplate
 
 The `future-import-boilerplate` and `metaclass-boilerplate` sanity tests apply only to collections that support Python 2.7 on managed nodes.
-Collections support Python 2.7 unless they declare a minimum Python version, as described in [Python version support](#python-version-support).
+`ansible-test` assumes a collection supports Python 2.7 until the collection declares a minimum Python version in `tests/config.yml`, as described in [Python version support](#python-version-support).
 
 When these tests apply, every non-empty `.py` file in the following directories must include the standard boilerplate:
 
@@ -44,7 +44,7 @@ To declare the minimum Python version for your collection, add a `tests/config.y
 See the [ansible.utils example](https://github.com/ansible-collections/ansible.utils/blob/main/tests/config.yml) for the expected format.
 
 Keep `tests/config.yml` in the built collection.
-Automation Hub applies the setting during import only when `build_ignore` in `galaxy.yml` does not exclude the file.
+Automation Hub applies the setting during import only if the file is included in the collection upload.
 Declare a minimum Python version that the `ansible-core` release used for certification supports, currently 3.12 or earlier.
 Sanity tests fail to run when no supported Python version matches your specifier.
 
